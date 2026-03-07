@@ -1,20 +1,27 @@
 package api
 
-import "fmt"
+import (
+	"crypto/rand"
+	"fmt"
+)
 
 type BoardStore interface {
 	GetAll() ([]*Board, error)
 	GetByID(id string) (*Board, error)
 	GetQuestion(boardID, questionID string) (*Question, error)
 	AnswerQuestion(boardID, questionID string) error
+	GetTeams() ([]*Team, error)
+	AddTeam(name string) (*Team, error)
+	RemoveTeam(id string) error
 }
 
 type MemoryBoardStore struct {
 	boards map[string]*Board
+	teams  []*Team
 }
 
 func NewMemoryBoardStore(boards []*Board) *MemoryBoardStore {
-	m := &MemoryBoardStore{boards: make(map[string]*Board)}
+	m := &MemoryBoardStore{boards: make(map[string]*Board), teams: make([]*Team, 0)}
 	for _, b := range boards {
 		m.boards[b.ID] = b
 	}
@@ -59,4 +66,29 @@ func (s *MemoryBoardStore) AnswerQuestion(boardID, questionID string) error {
 	}
 	q.Answered = true
 	return nil
+}
+
+func (s *MemoryBoardStore) GetTeams() ([]*Team, error) {
+	return s.teams, nil
+}
+
+func (s *MemoryBoardStore) AddTeam(name string) (*Team, error) {
+	b := make([]byte, 16)
+	if _, err := rand.Read(b); err != nil {
+		return nil, err
+	}
+	id := fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:])
+	team := &Team{ID: id, Name: name}
+	s.teams = append(s.teams, team)
+	return team, nil
+}
+
+func (s *MemoryBoardStore) RemoveTeam(id string) error {
+	for i, t := range s.teams {
+		if t.ID == id {
+			s.teams = append(s.teams[:i], s.teams[i+1:]...)
+			return nil
+		}
+	}
+	return fmt.Errorf("team %q not found", id)
 }
