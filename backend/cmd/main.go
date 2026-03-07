@@ -32,6 +32,7 @@ func main() {
 	v1.GET("/boards", h.GetBoards)
 	v1.GET("/boards/:id", h.GetBoard)
 	v1.GET("/boards/:id/questions/:questionId", h.GetQuestion)
+	v1.POST("/boards/:id/questions/:questionId/answer", h.AnswerQuestion)
 
 	r.Run()
 }

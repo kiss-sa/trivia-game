@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import type { Question } from './Board'
 import Button from '../components/Button'
+import ThumbsUpButton from '../components/ThumbsUpButton'
 import styles from './Question.module.css'
 
 export default function QuestionPage() {
@@ -9,6 +10,11 @@ export default function QuestionPage() {
     const navigate = useNavigate()
     const [question, setQuestion] = useState<Question | null>(null)
     const [showAnswer, setShowAnswer] = useState(false)
+
+    function markAnswered() {
+        fetch(`/api/boards/${boardId}/questions/${questionId}/answer`, { method: 'POST' })
+            .then(() => navigate(`/board/${boardId}`))
+    }
 
     useEffect(() => {
         fetch(`/api/boards/${boardId}/questions/${questionId}`)
@@ -28,7 +34,10 @@ export default function QuestionPage() {
                     : <Button onClick={() => setShowAnswer(true)}>Show Answer</Button>
                 }
             </div>
-            <Button onClick={() => navigate(`/board/${boardId}`)}>Back</Button>
+            <div className={styles.actions}>
+                {showAnswer && <ThumbsUpButton onClick={markAnswered} />}
+                <Button onClick={() => navigate(`/board/${boardId}`)}>Back</Button>
+            </div>
         </div>
     )
 }

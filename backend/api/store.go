@@ -6,6 +6,7 @@ type BoardStore interface {
 	GetAll() ([]*Board, error)
 	GetByID(id string) (*Board, error)
 	GetQuestion(boardID, questionID string) (*Question, error)
+	AnswerQuestion(boardID, questionID string) error
 }
 
 type MemoryBoardStore struct {
@@ -49,4 +50,13 @@ func (s *MemoryBoardStore) GetQuestion(boardID, questionID string) (*Question, e
 		}
 	}
 	return nil, fmt.Errorf("question %q not found in board %q", questionID, boardID)
+}
+
+func (s *MemoryBoardStore) AnswerQuestion(boardID, questionID string) error {
+	q, err := s.GetQuestion(boardID, questionID)
+	if err != nil {
+		return err
+	}
+	q.Answered = true
+	return nil
 }

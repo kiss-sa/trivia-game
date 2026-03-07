@@ -40,3 +40,12 @@ func (h *Handler) GetQuestion(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, question)
 }
+
+func (h *Handler) AnswerQuestion(c *gin.Context) {
+	err := h.store.AnswerQuestion(c.Param("id"), c.Param("questionId"))
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
