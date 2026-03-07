@@ -26,6 +26,11 @@
     max-width: 900px;
 }
 
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
 .answerArea {
     display: flex;
     align-items: center;

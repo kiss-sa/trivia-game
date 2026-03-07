@@ -20,6 +20,7 @@ export interface Question {
     points: number;
     questionText: string;
     answer: string;
+    answered: boolean;
 }
 
 export default function BoardPage() {
@@ -56,6 +57,7 @@ export default function BoardPage() {
                         <Button
                             key={`${category.id}-${rowIndex}`}
                             onClick={() => question && navigate(`/board/${id}/question/${question.id}`)}
+                            style={question?.answered ? { backgroundColor: 'var(--color-bg)', opacity: 0.4 } : undefined}
                         >
                             {question ? question.points : ''}
                         </Button>

@@ -1,0 +1,25 @@
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7em 1.2em;
+    background-color: #4a7c59;
+    cursor: pointer;
+    border: 0;
+    transition: background-color 0.2s;
+    box-shadow: 0px 5px var(--color-text), 0px -5px var(--color-text), 5px 0px var(--color-text), -5px 0px var(--color-text), 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36;
+}
+
+.button:hover {
+    background-color: #3a6448;
+}
+
+.button:active {
+    transform: translateY(5px);
+    box-shadow: 0px 5px var(--color-text), 0px -5px var(--color-text), 5px 0px var(--color-text), -5px 0px var(--color-text), inset 0px 5px #00000038;
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
