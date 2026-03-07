@@ -1,6 +1,8 @@
 package api
 
 type Question struct {
+	ID           string `json:"id"`
+	CategoryName string `json:"categoryName"`
 	QuestionText string `json:"questionText"`
 	Answer       string `json:"answer"`
 	Points       int    `json:"points"`

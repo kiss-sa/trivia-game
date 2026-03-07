@@ -74,10 +74,16 @@ func LoadBoardsFromCSV(path string) ([]*Board, error) {
 		bd := boards[boardID]
 		cats := make([]Category, 0, len(bd.order))
 		for i, catName := range bd.order {
+			catID := int64(i + 1)
+			questions := bd.categories[catName]
+			for _, q := range questions {
+				q.ID = fmt.Sprintf("%d_%d", catID, q.Points)
+				q.CategoryName = catName
+			}
 			cats = append(cats, Category{
-				ID:        int64(i + 1),
+				ID:        catID,
 				Name:      catName,
-				Questions: bd.categories[catName],
+				Questions: questions,
 			})
 		}
 		result = append(result, &Board{

@@ -5,6 +5,7 @@ import "fmt"
 type BoardStore interface {
 	GetAll() ([]*Board, error)
 	GetByID(id string) (*Board, error)
+	GetQuestion(boardID, questionID string) (*Question, error)
 }
 
 type MemoryBoardStore struct {
@@ -33,4 +34,19 @@ func (s *MemoryBoardStore) GetByID(id string) (*Board, error) {
 		return nil, fmt.Errorf("board %q not found", id)
 	}
 	return b, nil
+}
+
+func (s *MemoryBoardStore) GetQuestion(boardID, questionID string) (*Question, error) {
+	board, err := s.GetByID(boardID)
+	if err != nil {
+		return nil, err
+	}
+	for _, cat := range board.Categories {
+		for _, q := range cat.Questions {
+			if q.ID == questionID {
+				return q, nil
+			}
+		}
+	}
+	return nil, fmt.Errorf("question %q not found in board %q", questionID, boardID)
 }

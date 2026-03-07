@@ -31,3 +31,12 @@ func (h *Handler) GetBoard(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, board)
 }
+
+func (h *Handler) GetQuestion(c *gin.Context) {
+	question, err := h.store.GetQuestion(c.Param("id"), c.Param("questionId"))
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, question)
+}

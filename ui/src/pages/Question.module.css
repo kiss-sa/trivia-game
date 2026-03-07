@@ -1,0 +1,41 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    min-height: calc(100vh - 4rem);
+    margin: 2rem;
+    padding: 3rem;
+    box-sizing: border-box;
+    box-shadow: inset 0px 8px var(--color-text), inset 0px -8px var(--color-text), inset 8px 0px var(--color-text), inset -8px 0px var(--color-text);
+}
+
+.meta {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+}
+
+.questionText {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 3rem;
+    text-align: center;
+    max-width: 900px;
+}
+
+.answerArea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5rem;
+}
+
+.answer {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--color-primary);
+}
