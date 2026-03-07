@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import styles from './Board.module.css'
 
@@ -15,7 +15,8 @@ export interface Category {
 }
 
 export interface Question {
-    id: number;
+    id: string;
+    categoryName: string;
     points: number;
     questionText: string;
     answer: string;
@@ -23,6 +24,7 @@ export interface Question {
 
 export default function BoardPage() {
     const { id } = useParams<{ id: string }>()
+    const navigate = useNavigate()
     const [board, setBoard] = useState<Board | null>(null)
 
     useEffect(() => {
@@ -53,6 +55,7 @@ export default function BoardPage() {
                     return (
                         <Button
                             key={`${category.id}-${rowIndex}`}
+                            onClick={() => question && navigate(`/board/${id}/question/${question.id}`)}
                         >
                             {question ? question.points : ''}
                         </Button>
