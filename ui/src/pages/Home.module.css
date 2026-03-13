@@ -2,6 +2,12 @@
   margin: 0;
 }
 
+.boardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
 .teamSection {
   display: flex;
   flex-direction: column;

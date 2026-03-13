@@ -13,11 +13,15 @@ type BoardStore interface {
 	GetTeams() ([]*Team, error)
 	AddTeam(name string) (*Team, error)
 	RemoveTeam(id string) error
+	GetCurrentTurn() (*Team, error)
+	NextTurn() (*Team, error)
+	AddPoints(teamID string, points int) (*Team, error)
 }
 
 type MemoryBoardStore struct {
-	boards map[string]*Board
-	teams  []*Team
+	boards           map[string]*Board
+	teams            []*Team
+	currentTeamIndex int
 }
 
 func NewMemoryBoardStore(boards []*Board) *MemoryBoardStore {
@@ -87,8 +91,36 @@ func (s *MemoryBoardStore) RemoveTeam(id string) error {
 	for i, t := range s.teams {
 		if t.ID == id {
 			s.teams = append(s.teams[:i], s.teams[i+1:]...)
+			if s.currentTeamIndex >= len(s.teams) && len(s.teams) > 0 {
+				s.currentTeamIndex = 0
+			}
 			return nil
 		}
 	}
 	return fmt.Errorf("team %q not found", id)
+}
+
+func (s *MemoryBoardStore) AddPoints(teamID string, points int) (*Team, error) {
+	for _, t := range s.teams {
+		if t.ID == teamID {
+			t.Score += points
+			return t, nil
+		}
+	}
+	return nil, fmt.Errorf("team %q not found", teamID)
+}
+
+func (s *MemoryBoardStore) GetCurrentTurn() (*Team, error) {
+	if len(s.teams) == 0 {
+		return nil, nil
+	}
+	return s.teams[s.currentTeamIndex], nil
+}
+
+func (s *MemoryBoardStore) NextTurn() (*Team, error) {
+	if len(s.teams) == 0 {
+		return nil, nil
+	}
+	s.currentTeamIndex = (s.currentTeamIndex + 1) % len(s.teams)
+	return s.teams[s.currentTeamIndex], nil
 }

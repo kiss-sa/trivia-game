@@ -1,9 +1,17 @@
+.backButton {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 100;
+}
+
 .page {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   gap: 1.5rem;
 }
 

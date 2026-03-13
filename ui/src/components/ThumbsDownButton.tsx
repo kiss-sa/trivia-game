@@ -1,0 +1,122 @@
+import styles from './ThumbsDownButton.module.css'
+
+interface ThumbsDownButtonProps {
+    onClick: () => void
+}
+
+export default function ThumbsDownButton({ onClick }: ThumbsDownButtonProps) {
+    return (
+        <button className={styles.button} onClick={onClick}>
+            <svg width="45" height="45" viewBox="0 0 15 15" fill="var(--color-bg)">
+                <g transform="scale(1,-1) translate(0,-15)">
+                    <rect x="8" y="1" width="1" height="1" fill="#363030" />
+                    <rect x="9" y="1" width="1" height="1" fill="#363030" />
+                    <rect x="8" y="2" width="1" height="1" fill="#363030" />
+                    <rect x="9" y="2" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="2" width="1" height="1" fill="#363030" />
+                    <rect x="8" y="3" width="1" height="1" fill="#363030" />
+                    <rect x="9" y="3" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="3" width="1" height="1" fill="#363030" />
+                    <rect x="8" y="4" width="1" height="1" fill="#363030" />
+                    <rect x="9" y="4" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="4" width="1" height="1" fill="#363030" />
+                    <rect x="7" y="5" width="1" height="1" fill="#363030" />
+                    <rect x="8" y="5" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="5" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="5" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="6" width="1" height="1" fill="#363030" />
+                    <rect x="3" y="6" width="1" height="1" fill="#363030" />
+                    <rect x="4" y="6" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="6" width="1" height="1" fill="#363030" />
+                    <rect x="7" y="6" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="6" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="6" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="6" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="6" width="1" height="1" fill="#363030" />
+                    <rect x="12" y="6" width="1" height="1" fill="#363030" />
+                    <rect x="1" y="7" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="7" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="3" y="7" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="4" y="7" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="5" y="7" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="7" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="12" y="7" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="13" y="7" width="1" height="1" fill="#363030" />
+                    <rect x="1" y="8" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="8" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="3" y="8" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="4" y="8" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="5" y="8" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="7" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="12" y="8" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="13" y="8" width="1" height="1" fill="#363030" />
+                    <rect x="1" y="9" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="9" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="3" y="9" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="4" y="9" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="5" y="9" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="7" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="12" y="9" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="13" y="9" width="1" height="1" fill="#363030" />
+                    <rect x="1" y="10" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="10" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="3" y="10" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="4" y="10" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="5" y="10" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="10" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="7" y="10" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="10" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="10" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="10" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="10" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="12" y="10" width="1" height="1" fill="#363030" />
+                    <rect x="1" y="11" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="11" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="3" y="11" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="4" y="11" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="5" y="11" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="11" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="7" y="11" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="11" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="11" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="11" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="11" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="12" y="11" width="1" height="1" fill="#363030" />
+                    <rect x="1" y="12" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="12" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="3" y="12" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="4" y="12" width="1" height="1" fill="#EDDCC6" />
+                    <rect x="5" y="12" width="1" height="1" fill="#363030" />
+                    <rect x="6" y="12" width="1" height="1" fill="#363030" />
+                    <rect x="7" y="12" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="8" y="12" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="9" y="12" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="10" y="12" width="1" height="1" fill="#FFF4EA" />
+                    <rect x="11" y="12" width="1" height="1" fill="#363030" />
+                    <rect x="2" y="13" width="1" height="1" fill="#363030" />
+                    <rect x="3" y="13" width="1" height="1" fill="#363030" />
+                    <rect x="4" y="13" width="1" height="1" fill="#363030" />
+                    <rect x="7" y="13" width="1" height="1" fill="#363030" />
+                    <rect x="8" y="13" width="1" height="1" fill="#363030" />
+                    <rect x="9" y="13" width="1" height="1" fill="#363030" />
+                    <rect x="10" y="13" width="1" height="1" fill="#363030" />
+                </g>
+            </svg>
+        </button>
+    )
+}

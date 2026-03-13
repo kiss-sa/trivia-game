@@ -36,6 +36,9 @@ func main() {
 	v1.GET("/teams", h.GetTeams)
 	v1.POST("/teams", h.AddTeam)
 	v1.DELETE("/teams/:id", h.RemoveTeam)
+	v1.POST("/teams/:id/points", h.AddPoints)
+	v1.GET("/game/turn", h.GetCurrentTurn)
+	v1.POST("/game/next-turn", h.NextTurn)
 
 	r.Run()
 }
