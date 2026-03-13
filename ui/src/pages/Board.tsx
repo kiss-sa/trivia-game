@@ -23,16 +23,34 @@ export interface Question {
     answered: boolean;
 }
 
+interface Team {
+    id: string;
+    name: string;
+}
+
 export default function BoardPage() {
     const { id } = useParams<{ id: string }>()
     const navigate = useNavigate()
     const [board, setBoard] = useState<Board | null>(null)
+    const [currentTeam, setCurrentTeam] = useState<Team | null>(null)
 
     useEffect(() => {
         fetch(`/api/boards/${id}`)
             .then((res) => res.json())
             .then((board: Board) => setBoard(board))
+        fetch('/api/game/turn')
+            .then((res) => res.json())
+            .then((team: Team | null) => setCurrentTeam(team))
     }, [id])
+
+    function handleNextTurn() {
+        fetch('/api/game/next-turn', { method: 'POST' })
+            .then((res) => res.json())
+            .then((team: Team | null) => {
+                setCurrentTeam(team)
+                window.dispatchEvent(new Event('turn-changed'))
+            })
+    }
 
     if (!board) return null
 
@@ -40,30 +58,37 @@ export default function BoardPage() {
     const numQuestions = Math.max(...board.categories.map(c => c.questions.length))
 
     return (
-        <div
-            className={styles.grid}
-            style={{ gridTemplateColumns: `repeat(${numCategories}, 1fr)` }}
-        >
-            {board.categories.map(category => (
-                <div key={category.id} className={styles.categoryHeader}>
-                    {category.name}
+        <>
+            {currentTeam && (
+                <div className={styles.nextTurn}>
+                    <Button onClick={handleNextTurn}>Next Turn</Button>
                 </div>
-            ))}
-
-            {Array.from({ length: numQuestions }, (_, rowIndex) =>
-                board.categories.map(category => {
-                    const question = category.questions[rowIndex]
-                    return (
-                        <Button
-                            key={`${category.id}-${rowIndex}`}
-                            onClick={() => question && navigate(`/board/${id}/question/${question.id}`)}
-                            style={question?.answered ? { backgroundColor: 'var(--color-bg)', opacity: 0.4 } : undefined}
-                        >
-                            {question ? question.points : ''}
-                        </Button>
-                    )
-                })
             )}
-        </div>
+            <div
+                className={styles.grid}
+                style={{ gridTemplateColumns: `repeat(${numCategories}, 1fr)` }}
+            >
+                {board.categories.map(category => (
+                    <div key={category.id} className={styles.categoryHeader}>
+                        {category.name}
+                    </div>
+                ))}
+
+                {Array.from({ length: numQuestions }, (_, rowIndex) =>
+                    board.categories.map(category => {
+                        const question = category.questions[rowIndex]
+                        return (
+                            <Button
+                                key={`${category.id}-${rowIndex}`}
+                                onClick={() => question && navigate(`/board/${id}/question/${question.id}`)}
+                                style={question?.answered ? { backgroundColor: 'var(--color-bg)', opacity: 0.4 } : undefined}
+                            >
+                                {question ? question.points : ''}
+                            </Button>
+                        )
+                    })
+                )}
+            </div>
+        </>
     )
 }

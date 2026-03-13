@@ -73,12 +73,15 @@ export default function Home() {
         )}
       </div>
 
-      <p className={styles.boardsAvailable}>Boards available: {boards.length || '...'}</p>
-      <Button
-        disabled={boards.length === 0}
-        onClick={() => navigate(`/board/${boards[0].id}`)}
-      >
-        Start Game
+      <div className={styles.boardGrid}>
+        {boards.map((board) => (
+          <Button key={board.id} onClick={() => navigate(`/board/${board.id}`)}>
+            {board.id}
+          </Button>
+        ))}
+      </div>
+      <Button onClick={() => navigate('/points')}>
+        Points
       </Button>
     </div>
   )
