@@ -1,3 +1,5 @@
+![alt text](image.png)
+
 # Trivia Game
 
 A Jeopardy-style trivia game for two teams. A moderator controls the game flow from a single PC, displayed on a TV screen. Teams take turns picking questions from a board with multiple categories and point values.

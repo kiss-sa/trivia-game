@@ -100,6 +100,22 @@ func (h *Handler) AddPoints(c *gin.Context) {
 	c.JSON(http.StatusOK, team)
 }
 
+func (h *Handler) RemovePoints(c *gin.Context) {
+	var body struct {
+		Points int `json:"points" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	team, err := h.store.AddPoints(c.Param("id"), -body.Points)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, team)
+}
+
 func (h *Handler) GetCurrentTurn(c *gin.Context) {
 	team, err := h.store.GetCurrentTurn()
 	if err != nil {
