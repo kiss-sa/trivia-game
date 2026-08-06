@@ -27,6 +27,16 @@ export default function PointsPage() {
             .then(fetchTeams)
     }
 
+    function deductPoints(teamId: string, points: number) {
+        fetch(`/api/teams/${teamId}/deduct-points`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ points }),
+        })
+            .then(() => window.dispatchEvent(new Event('points-changed')))
+            .then(fetchTeams)
+    }
+
     useEffect(() => {
         fetchTeams()
     }, [])
@@ -41,6 +51,13 @@ export default function PointsPage() {
                         {[50, 100, 200].map((pts) => (
                             <Button key={pts} onClick={() => addPoints(team.id, pts)}>
                                 +{pts}
+                            </Button>
+                        ))}
+                    </div>
+                    <div className={styles.buttons}>
+                        {[50, 100, 200].map((pts) => (
+                            <Button key={pts} onClick={() => deductPoints(team.id, pts)}>
+                                -{pts}
                             </Button>
                         ))}
                     </div>

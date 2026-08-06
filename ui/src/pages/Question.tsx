@@ -20,6 +20,7 @@ export default function QuestionPage() {
 
     function skipTurn() {
         fetch('/api/game/next-turn', { method: 'POST' })
+            .then(() => fetch(`/api/boards/${boardId}/questions/${questionId}/answer`, { method: 'POST' }))
             .then(() => window.dispatchEvent(new Event('turn-changed')))
             .then(() => navigate(`/board/${boardId}`))
     }
