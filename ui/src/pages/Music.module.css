@@ -1,0 +1,101 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* Kept out of sight but rendered, since the YouTube player needs real dimensions to play. */
+.player {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.meta {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+    margin: 0;
+}
+
+.message {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 3rem;
+    margin: 0;
+}
+
+.mystery {
+    font-family: "Jersey 25", sans-serif;
+    font-size: clamp(4rem, 20vh, 10rem);
+    line-height: 1;
+    color: var(--color-primary);
+}
+
+.body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6rem;
+    min-height: 0;
+    max-height: 100%;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.answerArea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5rem;
+}
+
+.answer {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.teams {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 0;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.score {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 3rem;
+    min-width: 4ch;
+    text-align: right;
+}

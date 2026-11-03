@@ -66,7 +66,10 @@ export default function BoardPage() {
             )}
             <div
                 className={styles.grid}
-                style={{ gridTemplateColumns: `repeat(${numCategories}, 1fr)` }}
+                style={{
+                    gridTemplateColumns: `repeat(${numCategories}, minmax(0, 1fr))`,
+                    gridTemplateRows: `auto repeat(${numQuestions}, minmax(0, 1fr))`,
+                }}
             >
                 {board.categories.map(category => (
                     <div key={category.id} className={styles.categoryHeader}>

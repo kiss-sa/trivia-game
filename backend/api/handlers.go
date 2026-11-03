@@ -8,10 +8,11 @@ import (
 
 type Handler struct {
 	store BoardStore
+	music []*MusicClip
 }
 
-func NewHandler(store BoardStore) *Handler {
-	return &Handler{store: store}
+func NewHandler(store BoardStore, music []*MusicClip) *Handler {
+	return &Handler{store: store, music: music}
 }
 
 func (h *Handler) GetBoards(c *gin.Context) {
@@ -132,4 +133,8 @@ func (h *Handler) NextTurn(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, team)
+}
+
+func (h *Handler) GetMusic(c *gin.Context) {
+	c.JSON(http.StatusOK, h.music)
 }

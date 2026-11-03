@@ -12,12 +12,12 @@
   justify-content: center;
   height: 100dvh;
   overflow: hidden;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 2.5vh, 1.5rem);
 }
 
 .title {
   font-family: "Jersey 25", sans-serif;
-  font-size: 5rem;
+  font-size: clamp(2.5rem, 9vh, 5rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-primary);

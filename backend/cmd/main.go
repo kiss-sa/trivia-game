@@ -18,7 +18,12 @@ func main() {
 	}
 	log.Printf("Loaded %d boards", len(boards))
 	store := api.NewMemoryBoardStore(boards)
-	h := api.NewHandler(store)
+	music, err := api.LoadMusicFromCSV("data/music.csv")
+	if err != nil {
+		log.Fatalf("Failed to load music: %v", err)
+	}
+	log.Printf("Loaded %d music clips", len(music))
+	h := api.NewHandler(store, music)
 
 	r := gin.Default()
 	r.SetTrustedProxies(nil)
@@ -33,6 +38,7 @@ func main() {
 	v1.GET("/boards/:id", h.GetBoard)
 	v1.GET("/boards/:id/questions/:questionId", h.GetQuestion)
 	v1.POST("/boards/:id/questions/:questionId/answer", h.AnswerQuestion)
+	v1.GET("/music", h.GetMusic)
 	v1.GET("/teams", h.GetTeams)
 	v1.POST("/teams", h.AddTeam)
 	v1.DELETE("/teams/:id", h.RemoveTeam)

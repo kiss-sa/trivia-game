@@ -80,6 +80,9 @@ export default function Home() {
           </Button>
         ))}
       </div>
+      <Button onClick={() => navigate('/music')}>
+        Music Round
+      </Button>
       <Button onClick={() => navigate('/points')}>
         Points
       </Button>

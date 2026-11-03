@@ -3,6 +3,7 @@ import Home from './pages/Home'
 import BoardPage from './pages/Board'
 import QuestionPage from './pages/Question'
 import PointsPage from './pages/Points'
+import MusicPage from './pages/Music'
 import StatusBar from './components/StatusBar'
 import Button from './components/Button'
 import appStyles from './App.module.css'
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/board/:id" element={<BoardPage />} />
         <Route path="/board/:boardId/question/:questionId" element={<QuestionPage />} />
         <Route path="/points" element={<PointsPage />} />
+        <Route path="/music" element={<MusicPage />} />
       </Routes>
     </>
   )
