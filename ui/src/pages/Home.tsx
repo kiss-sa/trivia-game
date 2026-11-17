@@ -43,9 +43,10 @@ export default function Home() {
   }
 
   return (
-    <div className={appStyles.page}>
+    <div className={`${appStyles.page} ${styles.home}`}>
       <h1 className={appStyles.title}>Trivia Night</h1>
 
+      <div className={styles.columns}>
       <div className={styles.teamSection}>
         <h2 className={styles.sectionTitle}>Teams</h2>
         <div className={styles.teamInput}>
@@ -73,19 +74,33 @@ export default function Home() {
         )}
       </div>
 
-      <div className={styles.boardGrid}>
-        {boards.map((board) => (
-          <Button key={board.id} onClick={() => navigate(`/board/${board.id}`)}>
-            {board.id}
-          </Button>
-        ))}
+      <div className={styles.rightColumn}>
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>Boards</h2>
+        <div className={styles.boardGrid}>
+          {boards.map((board) => (
+            <Button key={board.id} onClick={() => navigate(`/board/${board.id}`)}>
+              {board.id}
+            </Button>
+          ))}
+        </div>
       </div>
-      <Button onClick={() => navigate('/music')}>
-        Music Round
-      </Button>
-      <Button onClick={() => navigate('/points')}>
-        Points
-      </Button>
+
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>Special Rounds</h2>
+        <div className={styles.boardGrid}>
+          <Button onClick={() => navigate('/smartten')}>Smart Ten</Button>
+          <Button onClick={() => navigate('/music')}>Music Round</Button>
+        </div>
+      </div>
+
+      <div className={styles.section}>
+        <div className={styles.boardGrid}>
+          <Button className={styles.wide} onClick={() => navigate('/points')}>Points</Button>
+        </div>
+      </div>
+      </div>
+      </div>
     </div>
   )
 }

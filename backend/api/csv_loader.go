@@ -5,9 +5,11 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 )
 
-// LoadBoardsFromCSV reads a CSV file with columns board_id,category,points,question,answer
+// LoadBoardsFromCSV reads a CSV file with columns board_id,category,points,question,answer.
+// The points column may hold a label instead of a number to create a bet question
 // and returns a slice of Board structs.
 func LoadBoardsFromCSV(path string) ([]*Board, error) {
 	f, err := os.Open(path)
@@ -45,9 +47,16 @@ func LoadBoardsFromCSV(path string) ([]*Board, error) {
 		}
 		boardID := row[0]
 		category := row[1]
-		points, err := strconv.Atoi(row[2])
+		// A numeric value is a normal question worth that many points; any
+		// other text makes it a "bet on" question whose button shows the text.
+		points, err := strconv.Atoi(strings.TrimSpace(row[2]))
+		label := ""
 		if err != nil {
-			return nil, fmt.Errorf("row %d: invalid points %q: %w", i+2, row[2], err)
+			label = strings.TrimSpace(row[2])
+			if label == "" {
+				return nil, fmt.Errorf("row %d: points/label is empty", i+2)
+			}
+			points = 0
 		}
 		question := row[3]
 		answer := row[4]
@@ -66,6 +75,8 @@ func LoadBoardsFromCSV(path string) ([]*Board, error) {
 			QuestionText: question,
 			Answer:       answer,
 			Points:       points,
+			Label:        label,
+			Bet:          label != "",
 		})
 	}
 
@@ -76,8 +87,12 @@ func LoadBoardsFromCSV(path string) ([]*Board, error) {
 		for i, catName := range bd.order {
 			catID := int64(i + 1)
 			questions := bd.categories[catName]
-			for _, q := range questions {
-				q.ID = fmt.Sprintf("%d_%d", catID, q.Points)
+			for qi, q := range questions {
+				if q.Bet {
+					q.ID = fmt.Sprintf("%d_bet%d", catID, qi+1)
+				} else {
+					q.ID = fmt.Sprintf("%d_%d", catID, q.Points)
+				}
 				q.CategoryName = catName
 			}
 			cats = append(cats, Category{

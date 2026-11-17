@@ -1,0 +1,97 @@
+/* The board is a square sized to the screen; everything inside is positioned
+   in percentages of it and sized in container units (cqw). */
+.stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    box-sizing: border-box;
+    container-type: size;
+    /* top clears the status bar, bottom clears the fixed Home button */
+    padding: 5rem 1rem 6rem;
+}
+
+.nav {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navCount {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 1.5rem;
+}
+
+.ring {
+    position: relative;
+    container-type: size;
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
+}
+
+.ring > button {
+    position: absolute;
+    padding: 0;
+    min-height: 0;
+    font-size: clamp(0.9rem, 2.4cqw, 2rem);
+    overflow-wrap: anywhere;
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 54%;
+    height: 54%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5cqw;
+    padding: 6cqw;
+    box-sizing: border-box;
+    border-radius: 50%;
+    text-align: center;
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: 0 0 0 4px var(--color-text);
+}
+
+.title {
+    font-family: "Jersey 25", sans-serif;
+    font-size: clamp(1rem, 3.2cqw, 2.25rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.info {
+    font-family: "Jersey 25", sans-serif;
+    font-size: clamp(0.9rem, 2.6cqw, 1.75rem);
+    margin: 0;
+}
+
+.risk {
+    font-family: "Jersey 25", sans-serif;
+    font-size: clamp(0.8rem, 2.1cqw, 1.5rem);
+    opacity: 0.8;
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 1.5cqw;
+    margin-top: 0.5cqw;
+}
+
+.actions button {
+    padding: 0.25em 0.8em;
+    font-size: clamp(0.85rem, 2.2cqw, 1.5rem);
+    color: var(--color-text);
+}

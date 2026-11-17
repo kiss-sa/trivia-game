@@ -16,26 +16,36 @@ type BoardStore interface {
 	GetCurrentTurn() (*Team, error)
 	NextTurn() (*Team, error)
 	AddPoints(teamID string, points int) (*Team, error)
+	GetSmartTenRounds() ([]*SmartTenRound, error)
+	AnswerSmartTen(roundID, variantID, teamID string, correct bool) (*SmartTenRound, error)
 }
+
+// smartTenPoints is what a correct smart ten answer is worth.
+const smartTenPoints = 100
 
 type MemoryBoardStore struct {
 	boards           map[string]*Board
+	boardOrder       []string // board IDs in the order they were loaded
+	smartTen         []*SmartTenRound
 	teams            []*Team
 	currentTeamIndex int
 }
 
-func NewMemoryBoardStore(boards []*Board) *MemoryBoardStore {
-	m := &MemoryBoardStore{boards: make(map[string]*Board), teams: make([]*Team, 0)}
+func NewMemoryBoardStore(boards []*Board, smartTen []*SmartTenRound) *MemoryBoardStore {
+	m := &MemoryBoardStore{boards: make(map[string]*Board), smartTen: smartTen, teams: make([]*Team, 0)}
 	for _, b := range boards {
+		if _, exists := m.boards[b.ID]; !exists {
+			m.boardOrder = append(m.boardOrder, b.ID)
+		}
 		m.boards[b.ID] = b
 	}
 	return m
 }
 
 func (s *MemoryBoardStore) GetAll() ([]*Board, error) {
-	result := make([]*Board, 0, len(s.boards))
-	for _, b := range s.boards {
-		result = append(result, b)
+	result := make([]*Board, 0, len(s.boardOrder))
+	for _, id := range s.boardOrder {
+		result = append(result, s.boards[id])
 	}
 	return result, nil
 }
@@ -123,4 +133,51 @@ func (s *MemoryBoardStore) NextTurn() (*Team, error) {
 	}
 	s.currentTeamIndex = (s.currentTeamIndex + 1) % len(s.teams)
 	return s.teams[s.currentTeamIndex], nil
+}
+
+func (s *MemoryBoardStore) GetSmartTenRounds() ([]*SmartTenRound, error) {
+	return s.smartTen, nil
+}
+
+// AnswerSmartTen settles a variant for a team. A correct answer awards
+// smartTenPoints; a wrong one takes back everything the team earned in this round
+// and eliminates the team from the rest of it.
+func (s *MemoryBoardStore) AnswerSmartTen(roundID, variantID, teamID string, correct bool) (*SmartTenRound, error) {
+	var round *SmartTenRound
+	for _, r := range s.smartTen {
+		if r.ID == roundID {
+			round = r
+		}
+	}
+	if round == nil {
+		return nil, fmt.Errorf("smart ten round %q not found", roundID)
+	}
+	var variant *SmartTenVariant
+	for _, v := range round.Variants {
+		if v.ID == variantID {
+			variant = v
+		}
+	}
+	if variant == nil {
+		return nil, fmt.Errorf("variant %q not found in round %q", variantID, roundID)
+	}
+	if variant.Answered {
+		return nil, fmt.Errorf("variant %q already answered", variantID)
+	}
+
+	delta := smartTenPoints
+	if !correct {
+		delta = -round.Earned[teamID]
+	}
+	if _, err := s.AddPoints(teamID, delta); err != nil {
+		return nil, err
+	}
+	if correct {
+		round.Earned[teamID] += smartTenPoints
+	} else {
+		round.Earned[teamID] = 0
+		round.Eliminated[teamID] = true
+	}
+	variant.Answered = true
+	return round, nil
 }

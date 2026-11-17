@@ -4,6 +4,7 @@ import BoardPage from './pages/Board'
 import QuestionPage from './pages/Question'
 import PointsPage from './pages/Points'
 import MusicPage from './pages/Music'
+import SmartTenPage from './pages/SmartTen'
 import StatusBar from './components/StatusBar'
 import Button from './components/Button'
 import appStyles from './App.module.css'
@@ -11,7 +12,7 @@ import appStyles from './App.module.css'
 export default function App() {
   const location = useLocation()
   const navigate = useNavigate()
-  const showStatusBar = location.pathname.startsWith('/board/')
+  const showStatusBar = location.pathname.startsWith('/board/') || location.pathname === '/smartten'
   const showBackButton = location.pathname !== '/'
 
   return (
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/board/:boardId/question/:questionId" element={<QuestionPage />} />
         <Route path="/points" element={<PointsPage />} />
         <Route path="/music" element={<MusicPage />} />
+        <Route path="/smartten" element={<SmartTenPage />} />
       </Routes>
     </>
   )

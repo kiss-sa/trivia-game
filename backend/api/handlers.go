@@ -138,3 +138,29 @@ func (h *Handler) NextTurn(c *gin.Context) {
 func (h *Handler) GetMusic(c *gin.Context) {
 	c.JSON(http.StatusOK, h.music)
 }
+
+func (h *Handler) GetSmartTen(c *gin.Context) {
+	rounds, err := h.store.GetSmartTenRounds()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, rounds)
+}
+
+func (h *Handler) AnswerSmartTen(c *gin.Context) {
+	var body struct {
+		TeamID  string `json:"teamId" binding:"required"`
+		Correct bool   `json:"correct"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	round, err := h.store.AnswerSmartTen(c.Param("id"), c.Param("variantId"), body.TeamID, body.Correct)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, round)
+}

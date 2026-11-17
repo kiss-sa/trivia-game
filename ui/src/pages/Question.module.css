@@ -42,3 +42,23 @@
     text-align: center;
     color: var(--color-primary);
 }
+
+.betArea {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.betInput {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 2.5rem;
+    width: 8ch;
+    text-align: center;
+    padding: 0.25rem 0.5rem;
+}
+
+.betHint {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 1.5rem;
+    opacity: 0.6;
+}
